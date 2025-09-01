@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .container { max-width: 500px; margin: 40px auto; background: #fff; padding: 32px; border-radius: 8px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+        h1 { margin-bottom: 24px; }
+        ul { padding: 0; }
+        li { display: flex; align-items: center; justify-content: space-between; background: #f6f6f6; margin-bottom: 12px; padding: 14px 18px; border-radius: 5px; }
+        .pay-btn { background: #28a745; color: #fff; border: none; padding: 12px 24px; border-radius: 4px; font-size: 1.1em; cursor: pointer; margin-top: 24px; transition: background 0.2s; }
+        .pay-btn:hover { background: #218838; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Checkout</h1>
+        <form method="post">
+            <ul>
+                {% for item in cart %}
+                <li>Product ID: {{ item }}</li>
+                {% endfor %}
+            </ul>
+            <button class="pay-btn" type="submit">Pay Now</button>
+        </form>
+        <a href="/cart">&larr; Back to Cart</a>
+    </div>
+</body>
+</html>

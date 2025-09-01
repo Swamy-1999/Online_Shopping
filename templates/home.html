@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Shopping - Home</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .container { max-width: 700px; margin: 40px auto; background: #fff; padding: 32px; border-radius: 8px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+        .product-list { display: flex; flex-direction: column; gap: 16px; }
+        .product-item { display: flex; justify-content: space-between; align-items: center; padding: 16px; border: 1px solid #eee; border-radius: 6px; background: #fafbfc; }
+        .product-name { font-weight: bold; font-size: 1.1em; }
+        .product-price { color: #28a745; font-weight: bold; }
+        .add-btn { background: #007bff; color: #fff; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; transition: background 0.2s; }
+        .add-btn:hover { background: #0056b3; }
+        .nav { margin-bottom: 24px; text-align: right; }
+        .nav a { margin-left: 16px; font-weight: 500; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            {% if current_user.is_authenticated %}
+                <a href="/cart">🛒 View Cart</a> | <a href="/logout">Logout</a>
+            {% else %}
+                <a href="/login">Login</a>
+            {% endif %}
+        </div>
+        <h1>🛍️ Product List</h1>
+        <div class="product-list">
+            {% for product in products %}
+            <div class="product-item">
+                <span class="product-name">{{ product.name }}</span>
+                <span class="product-price">${{ product.price }}</span>
+                <a class="add-btn" href="/add_to_cart/{{ product.id }}">Add to Cart</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

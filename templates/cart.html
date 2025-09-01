@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Cart</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .container { max-width: 600px; margin: 40px auto; background: #fff; padding: 32px; border-radius: 8px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+        h1 { margin-bottom: 24px; }
+        ul { padding: 0; }
+        li { display: flex; align-items: center; justify-content: space-between; background: #f6f6f6; margin-bottom: 12px; padding: 14px 18px; border-radius: 5px; }
+        .empty { color: #888; text-align: center; margin: 32px 0; }
+        .back-btn { display: inline-block; margin-top: 24px; background: #007bff; color: #fff; padding: 10px 20px; border-radius: 4px; text-decoration: none; transition: background 0.2s; }
+        .back-btn:hover { background: #0056b3; }
+        .checkout-btn { display: inline-block; margin-top: 24px; background: #28a745; color: #fff; padding: 10px 20px; border-radius: 4px; text-decoration: none; transition: background 0.2s; margin-left: 16px; }
+        .checkout-btn:hover { background: #218838; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛒 Shopping Cart</h1>
+        {% if cart %}
+            <ul>
+            {% for item in cart %}
+                <li>Product ID: {{ item }}</li>
+            {% endfor %}
+            </ul>
+            <a class="back-btn" href="/">&larr; Continue Shopping</a>
+            <a class="checkout-btn" href="/checkout">Proceed to Checkout</a>
+        {% else %}
+            <div class="empty">Your cart is empty.</div>
+            <a class="back-btn" href="/">&larr; Continue Shopping</a>
+        {% endif %}
+    </div>
+</body>
+</html>
